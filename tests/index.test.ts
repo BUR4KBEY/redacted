@@ -1,6 +1,7 @@
 import { fork } from 'child_process';
 import { readFileSync } from 'fs';
 import { join } from 'path';
+import { inspect } from 'util';
 import { runInNewContext } from 'vm';
 
 import { ModuleKind, transpileModule } from 'typescript';
@@ -137,6 +138,19 @@ describe('Redacted', () => {
 
     expect(Redacted.unwrap(redacted)).toStrictEqual('test');
     expect(Redacted.unwrap(redacted)).not.toStrictEqual('changed');
+  });
+
+  it('should not expose the value through own enumerable properties', async () => {
+    const { Redacted } = await import('../src');
+
+    const secret = 's3cret';
+    const redacted = Redacted.wrap(secret);
+
+    expect(Object.keys(redacted)).toStrictEqual([]);
+    expect({ ...redacted }).toStrictEqual({});
+    expect(structuredClone(redacted)).toStrictEqual({});
+    expect(inspect(redacted, { customInspect: false })).not.toContain(secret);
+    expect(Redacted.unwrap(redacted)).toStrictEqual(secret);
   });
 
   it('should allow transformation of redacted values while preserving redaction', async () => {
