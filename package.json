@@ -4,8 +4,10 @@
   "description": "A library that protects sensitive data in your code by redacting values and preventing unintentional exposure.",
   "author": "BurakBey",
   "license": "MIT",
+  "type": "commonjs",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
+  "sideEffects": false,
   "scripts": {
     "prebuild": "rimraf dist",
     "build": "tsc -p .",
