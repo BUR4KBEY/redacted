@@ -9,7 +9,9 @@ export const DEFAULT_REDACTED_MESSAGE = '<redacted>';
  * @constant
  */
 export const REDACTED_MESSAGE =
-  process.env.REDACTED_MESSAGE ?? DEFAULT_REDACTED_MESSAGE;
+  // `process` is missing in browsers and some edge runtimes.
+  (typeof process !== 'undefined' ? process.env.REDACTED_MESSAGE : undefined) ??
+  DEFAULT_REDACTED_MESSAGE;
 
 /**
  * A class that wraps a value and redacts its string representations.
