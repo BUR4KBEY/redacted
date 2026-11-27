@@ -8,3 +8,8 @@ trustPolicyExclude:
   # Published without provenance after provenance-signed releases; pulled in
   # by @types/node@22: https://github.com/DefinitelyTyped/DefinitelyTyped/discussions/75622
   - 'undici-types@6.21.0'
+peerDependencyRules:
+  allowedVersions:
+    # Unmaintained eslintrc-era configs, loaded through FlatCompat; verified on eslint 10.
+    eslint-config-airbnb-base>eslint: '10'
+    eslint-plugin-import>eslint: '10'
