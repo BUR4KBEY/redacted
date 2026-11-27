@@ -24,7 +24,7 @@ export const EXAMPLES: any[] = [
   new WeakMap([[{}, 1]]),
   new WeakSet([{}]),
   /test/,
-  // eslint-disable-next-line prefer-regex-literals
+  // biome-ignore lint/complexity/useRegexLiterals: the constructor form is a separate example
   new RegExp('test'),
   new Int8Array([1, 2, 3]),
   new Uint8Array([1, 2, 3]),
