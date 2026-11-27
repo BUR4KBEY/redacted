@@ -20,6 +20,8 @@ To install the package, use your preferred package manager. Here’s an example 
 pnpm add @burakbey/redacted
 ```
 
+Requires Node.js 22 or later. The package also works in browsers and other JavaScript runtimes.
+
 ## 📝 Example Usage
 
 The following example demonstrates usage in TypeScript. The library is also **compatible** with JavaScript.
@@ -29,14 +31,16 @@ import { Redacted } from '@burakbey/redacted';
 
 // Unsafe Example:
 // The value can be exposed if logged or written to a file without caution.
-const password = 'super-secret-password';
-console.log(password); // super-secret-password
+const plainPassword = 'super-secret-password';
+console.log(plainPassword); // super-secret-password
 
 // Safe Example:
 // Use the `wrap` method to protect the value.
 // The `unwrap` method explicitly reveals the original value, ensuring intentional access.
 const password = Redacted.wrap('super-secret-password');
 console.log(password); // <redacted>
+console.log(JSON.stringify({ password })); // {"password":"<redacted>"}
+console.log({ ...password }); // {}
 console.log(Redacted.unwrap(password)); // super-secret-password
 ```
 
@@ -44,7 +48,7 @@ console.log(Redacted.unwrap(password)); // super-secret-password
 
 You can customize the default redacted message (`<redacted>`) to any string you prefer. To do this, set the environment variable `REDACTED_MESSAGE` to your desired value.
 
-For example, if you set `REDACTED_MESSAGE="[REDACTED]"` and run the code, the output will reflect this change.
+For example, if you set `REDACTED_MESSAGE="[REDACTED]"` and run the code, the output will reflect this change. The variable is read once, when the package is first loaded; where there is no `process.env` (for example in browsers), the default message is used.
 
 ```ts
 import { Redacted } from '@burakbey/redacted';
