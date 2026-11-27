@@ -1,8 +1,8 @@
-import { fork } from 'child_process';
-import { readFileSync } from 'fs';
-import { join } from 'path';
-import { inspect } from 'util';
-import { runInNewContext } from 'vm';
+import { fork } from 'node:child_process';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { inspect } from 'node:util';
+import { runInNewContext } from 'node:vm';
 
 import { ModuleKind, transpileModule } from 'typescript';
 
@@ -20,7 +20,7 @@ function createChildProcessToTestStdout(stdout: 'WRAPPED' | 'UNWRAPPED') {
 
     const result: string[] = [];
 
-    p.stdout!.on('data', (buffer: Buffer) => {
+    p.stdout?.on('data', (buffer: Buffer) => {
       for (const item of buffer.toString().split('\n').filter(Boolean)) {
         result.push(item);
       }
