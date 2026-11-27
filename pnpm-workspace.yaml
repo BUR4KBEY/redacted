@@ -1,0 +1,10 @@
+# Run this package's own `prepare` script (installs the husky git hooks).
+# Dependency build scripts stay blocked unless listed in allowBuilds.
+ignoreScripts: false
+allowBuilds:
+  # Optional native watcher for jest-haste-map; prebuilt binaries are used.
+  '@parcel/watcher': false
+trustPolicyExclude:
+  # Published without provenance after provenance-signed releases; pulled in
+  # by @types/node@22: https://github.com/DefinitelyTyped/DefinitelyTyped/discussions/75622
+  - 'undici-types@6.21.0'

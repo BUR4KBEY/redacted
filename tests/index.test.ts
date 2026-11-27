@@ -79,9 +79,8 @@ describe('Redacted', () => {
 
   it('should unwrap redacted values', async () => {
     const { Redacted, DEFAULT_REDACTED_MESSAGE } = await import('../src');
-    const { EXAMPLES, WRAPPED_EXAMPLES, UNWRAPPED_EXAMPLES } = await import(
-      './constants.test'
-    );
+    const { EXAMPLES, WRAPPED_EXAMPLES, UNWRAPPED_EXAMPLES } =
+      await import('./constants.test');
 
     expect(UNWRAPPED_EXAMPLES).toStrictEqual(EXAMPLES);
 
