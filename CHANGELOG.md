@@ -15,4 +15,4 @@
 
 - Deep-equality checks that compare own enumerable properties (Jest `toEqual`/`toStrictEqual`, `util.isDeepStrictEqual`, lodash `isEqual`) now consider any two `Redacted` instances equal, whatever they wrap.
 - `package.json` declares `"engines": { "node": ">=22" }`, `"type": "commonjs"` and `"sideEffects": false`.
-- Development: pnpm 12, TypeScript 6, ESLint 10 (flat config), Jest 30, commitlint 21; CI tests on Node.js 22, 24 and 26.
+- Development: pnpm 12 (the only supported package manager, also used to publish), TypeScript 7, Biome 2 instead of ESLint and Prettier, Vitest 5 instead of Jest, commitlint 21; CI type-checks and tests on Node.js 22, 24 and 26.
