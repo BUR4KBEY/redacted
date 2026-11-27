@@ -12,7 +12,7 @@
     "noImplicitThis": true,
     "alwaysStrict": true,
     "moduleResolution": "bundler",
-    "types": ["node", "jest"],
+    "types": ["node"],
     "esModuleInterop": true,
     "skipLibCheck": true,
     "forceConsistentCasingInFileNames": true,
@@ -20,5 +20,5 @@
     "outDir": "./dist",
     "declaration": true
   },
-  "exclude": ["src/**/*.test.ts", "dist", "tests"]
+  "include": ["src"]
 }

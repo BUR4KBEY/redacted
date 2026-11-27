@@ -1,43 +1,36 @@
-import { fork } from 'node:child_process';
-import { readFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { Console } from 'node:console';
+import { Writable } from 'node:stream';
 import { inspect } from 'node:util';
-import { runInNewContext } from 'node:vm';
 
-import { ModuleKind, transpileModule } from 'typescript';
+import { afterAll, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import type { Redacted as RedactedType } from '../src';
 
-function createChildProcessToTestStdout(stdout: 'WRAPPED' | 'UNWRAPPED') {
-  return new Promise<string[]>(res => {
-    const p = fork(join(__dirname, 'stdout.test.ts'), [], {
-      execArgv: ['-r', 'ts-node/register'],
-      env: { TEST_STDOUT: stdout },
-      stdio: 'pipe'
-    });
-
-    expect(p.stdout).not.toBe(null);
-
-    const result: string[] = [];
-
-    p.stdout?.on('data', (buffer: Buffer) => {
-      for (const item of buffer.toString().split('\n').filter(Boolean)) {
+// What console.log would print to stdout for each item, one entry per line.
+function printToStdout(items: unknown[]): string[] {
+  const result: string[] = [];
+  const stdout = new Writable({
+    write(chunk: Buffer, _encoding, callback) {
+      for (const item of chunk.toString().split('\n').filter(Boolean)) {
         result.push(item);
       }
-    });
-
-    p.on('exit', code => {
-      expect(code).toBe(0);
-      res(result);
-    });
+      callback();
+    }
   });
+  const logger = new Console({ stdout, colorMode: false });
+
+  for (const item of items) {
+    logger.log(item);
+  }
+
+  return result;
 }
 
 describe('Redacted', () => {
   const ORIGINAL_ENV = process.env;
 
   beforeEach(() => {
-    jest.resetModules();
+    vi.resetModules();
     process.env = { ...ORIGINAL_ENV };
   });
 
@@ -75,7 +68,8 @@ describe('Redacted', () => {
       );
     }
 
-    const items = await createChildProcessToTestStdout('WRAPPED');
+    const items = printToStdout(WRAPPED_EXAMPLES);
+    expect(items).toHaveLength(WRAPPED_EXAMPLES.length);
 
     for (const item of items) {
       expect(item).toStrictEqual(DEFAULT_REDACTED_MESSAGE);
@@ -96,7 +90,7 @@ describe('Redacted', () => {
       expect(example).not.toBeInstanceOf(Redacted);
     }
 
-    const items = await createChildProcessToTestStdout('UNWRAPPED');
+    const items = printToStdout(UNWRAPPED_EXAMPLES);
 
     for (const item of items) {
       expect(item).not.toStrictEqual(DEFAULT_REDACTED_MESSAGE);
@@ -113,17 +107,17 @@ describe('Redacted', () => {
     expect(REDACTED_MESSAGE).toStrictEqual(msg);
   });
 
-  it('should load without a global process object', () => {
-    const source = readFileSync(join(__dirname, '../src/index.ts'), 'utf8');
-    const { outputText } = transpileModule(source, {
-      compilerOptions: { module: ModuleKind.CommonJS }
-    });
-    const exports: Record<string, unknown> = {};
-
+  it('should load without a global process object', async () => {
     // A browser-like global scope: no `process`.
-    runInNewContext(outputText, { exports });
+    vi.stubGlobal('process', undefined);
 
-    expect(exports.REDACTED_MESSAGE).toStrictEqual('<redacted>');
+    try {
+      const { REDACTED_MESSAGE } = await import('../src');
+
+      expect(REDACTED_MESSAGE).toStrictEqual('<redacted>');
+    } finally {
+      vi.unstubAllGlobals();
+    }
   });
 
   it('should prevent modification of redacted instance value', async () => {
