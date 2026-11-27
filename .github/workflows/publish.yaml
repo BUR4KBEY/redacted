@@ -22,8 +22,8 @@ jobs:
       - name: Install Node.js
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
-          # Trusted publishing needs npm >= 11.5.1, bundled with Node 24.
           node-version: 24
+          # Writes the .npmrc that maps NODE_AUTH_TOKEN for the token fallback.
           registry-url: 'https://registry.npmjs.org'
 
       - name: Install pnpm
@@ -43,9 +43,10 @@ jobs:
       - name: Build
         run: pnpm build
 
-      # Uses trusted publishing once it is configured on npmjs.com; until then
-      # npm falls back to the NPM_TOKEN secret. Remove the env block after
-      # switching.
-      - run: npm publish --provenance --access public
+      # pnpm (>= 11.0.7) uses trusted publishing once it is configured on
+      # npmjs.com; until then it falls back to the NPM_TOKEN secret. Remove the
+      # env block after switching. --no-git-checks: the release checks out a
+      # tag, not a branch.
+      - run: pnpm publish --provenance --access public --no-git-checks
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
