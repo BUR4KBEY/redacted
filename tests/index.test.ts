@@ -1,5 +1,9 @@
 import { fork } from 'child_process';
+import { readFileSync } from 'fs';
 import { join } from 'path';
+import { runInNewContext } from 'vm';
+
+import { ModuleKind, transpileModule } from 'typescript';
 
 import type { Redacted as RedactedType } from '../src';
 
@@ -105,6 +109,19 @@ describe('Redacted', () => {
     const { REDACTED_MESSAGE } = await import('../src');
 
     expect(REDACTED_MESSAGE).toStrictEqual(msg);
+  });
+
+  it('should load without a global process object', () => {
+    const source = readFileSync(join(__dirname, '../src/index.ts'), 'utf8');
+    const { outputText } = transpileModule(source, {
+      compilerOptions: { module: ModuleKind.CommonJS }
+    });
+    const exports: Record<string, unknown> = {};
+
+    // A browser-like global scope: no `process`.
+    runInNewContext(outputText, { exports });
+
+    expect(exports.REDACTED_MESSAGE).toStrictEqual('<redacted>');
   });
 
   it('should prevent modification of redacted instance value', async () => {
