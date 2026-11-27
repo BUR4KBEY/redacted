@@ -20,11 +20,15 @@ export const REDACTED_MESSAGE =
  * @template T Type of the value being redacted.
  */
 export class Redacted<T = unknown> {
+  declare private readonly value: T;
+
   /**
    * Private constructor. Use {@link Redacted.wrap} to create a new instance.
    * @param value The value to wrap and redact.
    */
-  private constructor(private readonly value: T) {
+  private constructor(value: T) {
+    // Non-enumerable, so spread, Object.assign and structuredClone can't copy the value out.
+    Object.defineProperty(this, 'value', { value });
     Object.freeze(this);
   }
 
