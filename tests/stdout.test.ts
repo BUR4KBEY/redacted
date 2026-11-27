@@ -4,7 +4,6 @@ const data =
   process.env.TEST_STDOUT === 'WRAPPED' ? WRAPPED_EXAMPLES : UNWRAPPED_EXAMPLES;
 
 for (const example of data) {
-  // eslint-disable-next-line no-console
   console.log(example);
 }
 
