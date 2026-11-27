@@ -13,3 +13,9 @@ peerDependencyRules:
     # Unmaintained eslintrc-era configs, loaded through FlatCompat; verified on eslint 10.
     eslint-config-airbnb-base>eslint: '10'
     eslint-plugin-import>eslint: '10'
+overrides:
+  # GHSA-3g3m-2fjr-6pw4 (glob) and GHSA-g3hv-75wg-m249 (minimatch): jest 30 and
+  # its test-exclude still depend on the vulnerable majors; the glob()/globSync()
+  # and minimatch() calls they make are unchanged in the fixed majors.
+  glob@>=9 <14.0.2: ^14.0.2
+  test-exclude>minimatch: ^11.0.1
