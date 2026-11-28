@@ -44,9 +44,6 @@ jobs:
       - name: Build
         run: pnpm build
 
-      # npm (>= 11.5.1) authenticates via OIDC when a trusted publisher is
-      # configured on npmjs.com and falls back to NPM_TOKEN otherwise.
+      # Authenticates through npm trusted publishing; no NPM_TOKEN secret.
       - name: Publish
         run: npm publish --provenance --access public
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
