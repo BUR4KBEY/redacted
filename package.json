@@ -2,7 +2,10 @@
   "name": "@burakbey/redacted",
   "version": "2.0.0",
   "description": "A library that protects sensitive data in your code by redacting values and preventing unintentional exposure.",
-  "author": "BurakBey",
+  "author": {
+    "name": "BurakBey",
+    "url": "https://burakbey.dev"
+  },
   "license": "MIT",
   "type": "commonjs",
   "main": "./dist/index.js",
