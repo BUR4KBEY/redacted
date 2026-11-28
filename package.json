@@ -1,6 +1,6 @@
 {
   "name": "@burakbey/redacted",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "description": "A library that protects sensitive data in your code by redacting values and preventing unintentional exposure.",
   "author": {
     "name": "BurakBey",
