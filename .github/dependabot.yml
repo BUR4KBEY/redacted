@@ -13,8 +13,8 @@ updates:
         update-types: [minor, patch]
     # Types must match the oldest supported Node (engines: >=22); raise by hand when that floor moves
     ignore:
-      - dependency-name: "@types/node"
-        update-types: ["version-update:semver-major"]
+      - dependency-name: '@types/node'
+        update-types: ['version-update:semver-major']
 
   - package-ecosystem: github-actions
     directory: /
